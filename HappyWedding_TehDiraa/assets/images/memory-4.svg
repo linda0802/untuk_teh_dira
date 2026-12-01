@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Placeholder Foto Kenangan 4">
+  <defs>
+    <linearGradient id="bg4" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8F4ED"/>
+      <stop offset="100%" stop-color="#E8D8C5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg4)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#C6A66B" stroke-width="1.5" stroke-opacity="0.55"/>
+  <g transform="translate(300 240)" fill="none" stroke="#C6A66B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="56" fill="#FFFDF8"/>
+    <path d="M0 -34 C8 -16 24 -8 34 0 C24 8 8 16 0 34 C-8 16 -24 8 -34 0 C-24 -8 -8 -16 0 -34 Z" fill="#E8D8C5" stroke="#796653"/>
+    <circle cx="0" cy="0" r="6" fill="#C6A66B" stroke="none"/>
+  </g>
+  <text x="300" y="365" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#796653" font-style="italic">Kenangan Keempat</text>
+  <text x="300" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#796653" opacity="0.8">Teteh Seperti Kakak Sendiri</text>
+  <text x="300" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#9A8570">Ganti dengan fotomu di assets/images/</text>
+</svg>

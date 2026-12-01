@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Something Special For You, Teh Dira 💐</title>
+  <meta name="description" content="Hadiah digital pribadi dan ucapan pernikahan penuh doa untuk Teh Dira (Indira & Putra)." />
+
+  <!-- Google Fonts: Playfair Display, Poppins, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Canvas Effects: Floating Flowers & Confetti -->
+  <canvas id="floating-flowers-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Floating Controls (muncul setelah hadiah dibuka) -->
+  <div class="floating-controls" id="floating-controls" aria-hidden="true">
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="floating-pill music-pill"
+      aria-label="Nyalakan atau matikan musik latar"
+      aria-pressed="false"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="music-label" id="music-label">Musik: OFF</span>
+    </button>
+
+    <button
+      type="button"
+      id="back-to-top-btn"
+      class="floating-circle back-to-top"
+      aria-label="Kembali ke atas"
+      title="Kembali ke atas"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =======================================================================
+       SECTION 1: OPENING SURPRISE (Amplop Hadiah Pribadi)
+       ======================================================================= -->
+  <section id="opening-surprise" class="opening-section" aria-label="Pembukaan Hadiah Digital">
+    <div class="opening-backdrop-glow" aria-hidden="true"></div>
+
+    <!-- Ornamen Sudut Floral Minimalis -->
+    <svg class="corner-floral corner-top-left" viewBox="0 0 180 180" aria-hidden="true">
+      <path d="M12,165 C18,105 42,58 96,26 C118,14 142,10 165,12" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M38,118 C22,95 28,68 52,58 C44,82 48,102 64,116" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M74,64 C68,40 84,22 108,24 C96,42 94,58 106,74" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="52" cy="58" r="3" fill="currentColor" opacity="0.55"/>
+      <circle cx="108" cy="24" r="3" fill="currentColor" opacity="0.55"/>
+      <circle cx="136" cy="40" r="2.2" fill="currentColor" opacity="0.45"/>
+    </svg>
+    <svg class="corner-floral corner-bottom-right" viewBox="0 0 180 180" aria-hidden="true">
+      <path d="M12,165 C18,105 42,58 96,26 C118,14 142,10 165,12" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M38,118 C22,95 28,68 52,58 C44,82 48,102 64,116" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M74,64 C68,40 84,22 108,24 C96,42 94,58 106,74" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="52" cy="58" r="3" fill="currentColor" opacity="0.55"/>
+      <circle cx="108" cy="24" r="3" fill="currentColor" opacity="0.55"/>
+      <circle cx="136" cy="40" r="2.2" fill="currentColor" opacity="0.45"/>
+    </svg>
+
+    <div class="opening-container">
+      <p class="opening-script-title" id="opening-script-title">Something Special For You</p>
+      <h1 class="opening-recipient">
+        <span id="opening-recipient-prefix">Untuk</span>
+        <span id="opening-recipient-name">Teh Dira</span>
+      </h1>
+
+      <!-- Amplop Interaktif -->
+      <div class="envelope-stage">
+        <div
+          class="envelope"
+          id="surprise-envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Buka amplop hadiah untuk Teh Dira"
+        >
+          <div class="envelope-back"></div>
+
+          <!-- Kartu kecil di dalam amplop -->
+          <div class="envelope-card">
+            <div class="envelope-card-inner">
+              <span class="envelope-card-tag">Personal Gift</span>
+              <p class="envelope-card-names" id="envelope-card-names">Indira &amp; Putra</p>
+              <span class="envelope-card-date" id="envelope-card-date">Rabu, 16-12-2026</span>
+            </div>
+          </div>
+
+          <!-- Sisi depan & lipatan amplop -->
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- Segel Lilin Champagne Gold -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg class="wax-seal-icon" viewBox="0 0 24 24" width="22" height="22" fill="#FFFDF8" opacity="0.92">
+              <path d="M12 20.3 C6.5 16.2 3.2 12.9 3.2 9.2 C3.2 6.5 5.3 4.5 8 4.5 C9.8 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.2 4.5 16 4.5 C18.7 4.5 20.8 6.5 20.8 9.2 C20.8 12.9 17.5 16.2 12 20.3 Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="open-surprise-btn" class="btn-primary">
+        <span id="open-btn-label">Open Your Surprise</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </svg>
+      </button>
+
+      <p class="opening-hint" id="opening-hint">Klik tombol di atas untuk membuka hadiah kecil dariku</p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       KONTEN UTAMA (Terbuka setelah amplop dibuka)
+       ======================================================================= -->
+  <main id="main-content" class="main-content" hidden>
+
+    <!-- SECTION 2: HAPPY WEDDING -->
+    <section id="happy-wedding" class="section hero-section" aria-label="Ucapan Happy Wedding">
+      <div class="container hero-container">
+        <div class="hero-frame reveal-on-scroll">
+          <!-- Ornamen Floral Atas -->
+          <div class="floral-divider floral-divider-top" aria-hidden="true">
+            <svg viewBox="0 0 240 48" width="210" height="42">
+              <path d="M20 24 H92 M148 24 H220" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+              <path d="M120 8 C126 17, 134 21, 142 24 C134 27, 126 31, 120 40 C114 31, 106 27, 98 24 C106 21, 114 17, 120 8 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="120" cy="24" r="3" fill="currentColor"/>
+              <circle cx="92" cy="24" r="2" fill="currentColor" opacity="0.65"/>
+              <circle cx="148" cy="24" r="2" fill="currentColor" opacity="0.65"/>
+            </svg>
+          </div>
+
+          <p class="hero-eyebrow" id="hero-eyebrow">A Personal Wedding Gift</p>
+          <h2 class="hero-title" id="hero-main-title">HAPPY WEDDING</h2>
+
+          <div class="hero-couple" id="hero-couple">
+            <span class="couple-name" id="couple-bride">Indira</span>
+            <span class="couple-amp" id="couple-connector">&amp;</span>
+            <span class="couple-name" id="couple-groom">Putra</span>
+          </div>
+
+          <div class="hero-date-pill">
+            <span class="date-dot" aria-hidden="true"></span>
+            <span id="hero-wedding-date">Rabu, 16-12-2026</span>
+            <span class="date-dot" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-subtitle" id="hero-subtitle">A Beautiful Beginning of a New Chapter</p>
+
+          <a href="#personal-greeting" class="scroll-cue" id="scroll-cue">
+            <span id="scroll-hint-text">Gulir ke bawah</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M6 13l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PERSONAL GREETING -->
+    <section id="personal-greeting" class="section greeting-section" aria-label="Ucapan Pribadi">
+      <div class="container">
+        <div class="greeting-card reveal-on-scroll">
+          <span class="section-eyebrow" id="greeting-section-label">Ucapan Pribadi</span>
+
+          <h3 class="greeting-typed-heading" aria-live="polite">
+            <span id="typed-greeting-text"></span><span class="typing-cursor" id="typing-cursor" aria-hidden="true">|</span>
+          </h3>
+
+          <div class="ornament-line" aria-hidden="true"><span></span></div>
+
+          <div class="greeting-body" id="greeting-body"></div>
+
+          <p class="greeting-sign" id="greeting-sign">— Dari aku, teman kerjamu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERSONAL MEMORY GALLERY -->
+    <section id="memory-gallery" class="section gallery-section" aria-label="Galeri Foto Kenangan">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-eyebrow" id="gallery-section-label">Kenangan Kita</span>
+          <h2 class="section-title" id="gallery-title">Our Little Memories</h2>
+          <p class="section-subtitle" id="gallery-subtitle"></p>
+        </header>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: A PERSONAL LETTER -->
+    <section id="personal-letter" class="section letter-section" aria-label="Surat Pribadi">
+      <div class="container">
+        <article class="letter-paper reveal-on-scroll">
+          <div class="letter-seal-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <path d="M24 31 C18 26.5 14 22.8 14 18.8 C14 15.8 16.4 13.6 19.3 13.6 C21.2 13.6 23 14.6 24 16.2 C25 14.6 26.8 13.6 28.7 13.6 C31.6 13.6 34 15.8 34 18.8 C34 22.8 30 26.5 24 31 Z" stroke="currentColor" stroke-width="1.4" fill="currentColor" fill-opacity="0.14"/>
+            </svg>
+          </div>
+
+          <span class="section-eyebrow" id="letter-section-label">Surat Kecil</span>
+          <h2 class="letter-title" id="letter-title">A Little Letter From Me 💌</h2>
+
+          <div class="ornament-line" aria-hidden="true"><span></span></div>
+
+          <p class="letter-salutation" id="letter-salutation">Teteh,</p>
+          <div class="letter-body" id="letter-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MY PRAYERS FOR YOU -->
+    <section id="my-prayers" class="section prayers-section" aria-label="Doa Pribadi">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-eyebrow" id="prayers-section-label">Doa Terbaik</span>
+          <h2 class="section-title" id="prayers-title">My Prayers For You</h2>
+          <p class="section-subtitle" id="prayers-subtitle"></p>
+        </header>
+
+        <div class="prayers-grid" id="prayers-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FINAL MESSAGE -->
+    <section id="final-message" class="section final-section" aria-label="Pesan Penutup">
+      <div class="container">
+        <div class="final-card reveal-on-scroll">
+          <div class="floral-divider" aria-hidden="true">
+            <svg viewBox="0 0 240 48" width="200" height="40">
+              <path d="M20 24 H92 M148 24 H220" stroke="currentColor" stroke-width="1" opacity="0.65"/>
+              <path d="M120 8 C126 17, 134 21, 142 24 C134 27, 126 31, 120 40 C114 31, 106 27, 98 24 C106 21, 114 17, 120 8 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="120" cy="24" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <blockquote class="final-quote" id="final-quote">
+            "May Your New Journey Be Filled With Endless Love and Happiness."
+          </blockquote>
+
+          <p class="final-wish" id="final-wish">
+            Selamat menempuh hidup baru. Semoga kebahagiaan selalu menyertai kalian berdua.
+          </p>
+
+          <div class="final-signature">
+            <span class="signature-prefix" id="signature-prefix">With Love,</span>
+            <span class="signature-name" id="signature-name">Linda</span>
+          </div>
+
+          <div class="final-actions">
+            <button type="button" id="celebrate-again-btn" class="btn-secondary">
+              ✨ Rayakan Lagi
+            </button>
+          </div>
+        </div>
+
+        <footer class="personal-footer">
+          <p id="footer-note">Hadiah digital pribadi untuk Teh Dira • 16-12-2026</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL UNTUK FOTO KENANGAN -->
+  <div
+    class="lightbox"
+    id="gallery-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightbox-close-btn"
+        aria-label="Tutup pratinjau foto"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="lightbox-frame">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev-btn" aria-label="Foto sebelumnya">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption class="lightbox-caption-wrap">
+            <span class="lightbox-tag" id="lightbox-tag"></span>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next-btn" aria-label="Foto berikutnya">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element (diputar hanya setelah interaksi pengguna) -->
+  <audio id="bg-music" loop preload="metadata"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

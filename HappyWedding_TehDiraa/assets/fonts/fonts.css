@@ -1,0 +1,19 @@
+/*
+ * Folder `assets/fonts/` disediakan apabila Anda ingin menyimpan file font
+ * secara lokal (.woff2 / .ttf) untuk penggunaan offline penuh.
+ *
+ * Secara default, website memuat Google Fonts:
+ * - Playfair Display
+ * - Poppins
+ * - Great Vibes
+ *
+ * Contoh penggunaan font lokal jika dibutuhkan:
+ *
+ * @font-face {
+ *   font-family: 'Playfair Display';
+ *   src: url('./PlayfairDisplay-Regular.woff2') format('woff2');
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */

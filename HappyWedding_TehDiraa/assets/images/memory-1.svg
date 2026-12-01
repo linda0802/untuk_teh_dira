@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Placeholder Foto Kenangan 1">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F4ED"/>
+      <stop offset="100%" stop-color="#E8D8C5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg1)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#C6A66B" stroke-width="1.5" stroke-opacity="0.55"/>
+  <g transform="translate(300 245)" fill="none" stroke="#796653" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-85" y="-58" width="170" height="116" rx="14" fill="#FFFDF8" stroke="#C6A66B"/>
+    <circle cx="0" cy="0" r="32" stroke="#C6A66B"/>
+    <circle cx="0" cy="0" r="14" fill="#E8D8C5" stroke="#796653"/>
+    <circle cx="52" cy="-32" r="6" fill="#C6A66B" stroke="none"/>
+    <path d="M-28 -58 L-16 -76 L16 -76 L28 -58" stroke="#C6A66B"/>
+  </g>
+  <text x="300" y="365" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#796653" font-style="italic">Kenangan Pertama</text>
+  <text x="300" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#796653" opacity="0.8">Momen Kita di Line Bareng</text>
+  <text x="300" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#9A8570">Ganti dengan fotomu di assets/images/</text>
+</svg>
